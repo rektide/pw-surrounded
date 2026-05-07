@@ -5,9 +5,9 @@ PipeWire virtual 5.1 surround sound via filter-chain — standalone scripts.
 Creates a 6-channel virtual sink (FL FR FC LFE RL RR) with configurable
 channel mixing and optional highpass. Three scripts handle the lifecycle:
 
-- **surround-51-gen.js** — Generate filter-chain JSON config (parameterized)
-- **surround-51-activate** — Generate + install + restart + wire
-- **surround-51-wire** — Route virtual sink ports to physical hardware via pw-link
+- **surround-51-gen.ts** — Generate filter-chain JSON config (parameterized)
+- **surround-51-activate.ts** — Generate + install + restart + wire
+- **surround-51-wire.ts** — Route virtual sink ports to physical hardware via pw-link
 
 ## Hardware layout
 
@@ -22,16 +22,16 @@ channel mixing and optional highpass. Three scripts handle the lifecycle:
 
 ```sh
 # Generate config with defaults
-./surround-51-gen.js > surround-51.conf
+node surround-51-gen.ts > surround-51.conf
 
 # Generate, install, restart pipewire, and wire ports
-./surround-51-activate --install
+node surround-51-activate.ts --install
 
 # Disable surround and restart pipewire
-./surround-51-activate --off
+node surround-51-activate.ts --off
 
 # Highpass mains at 80Hz, mix some main into sub
-./surround-51-activate --highpass 80 --sub-main 0.5 --install
+node surround-51-activate.ts --highpass 80 --sub-main 0.5 --install
 ```
 
 ## Configuration
